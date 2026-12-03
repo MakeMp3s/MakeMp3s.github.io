@@ -3,7 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>account settings – make mp3s</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H11K90Y0CD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H11K90Y0CD');
+    </script>
+
+    <!-- Click tracking for Google Analytics: download_click and premium_click.
+         Reads data-loc on a button (or the nearest element id) to say which button was clicked. -->
+    <script>
+    (function () {
+      function where(a) {
+        var d = a.closest('[data-loc]'); if (d) return d.getAttribute('data-loc');
+        var i = a.closest('[id]'); return i ? i.id : 'page';
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || typeof gtag !== 'function') return;
+        var href = a.getAttribute('href') || '';
+        if (/\.(exe|dmg)(\?|$)/i.test(href)) {
+          var tag = href.match(/\/download\/([^\/]+)\//);
+          gtag('event', 'download_click', {
+            platform: /\.exe/i.test(href) ? 'windows' : 'mac',
+            button_location: where(a),
+            release: /\/releases\/latest\//.test(href) ? 'latest' : (tag ? tag[1] : 'unknown'),
+            transport_type: 'beacon'
+          });
+        } else if (/^(https:\/\/makemp3s\.com)?\/premium\/?([?#]|$)/.test(href)) {
+          gtag('event', 'premium_click', { button_location: where(a), transport_type: 'beacon' });
+        }
+      });
+    })();
+    </script>
+
+    <title>Account Settings - Make MP3s</title>
+    <meta name="robots" content="noindex, follow">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @font-face {
@@ -754,13 +792,20 @@
                 z-index: -1;
             }
         }
+    
+        /* Footer links */
+        .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+        .footer-links a { color: #808080; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        .logo-link { display: flex; align-items: center; }
+        @media (max-width: 768px) { .footer-links { gap: 0.75rem 1rem; justify-content: center; } }
     </style>
 </head>
 <body>
 
     <!-- Navigation -->
     <nav>
-        <img src="images/logo.png" alt="Logo" class="logo">
+        <a href="/" class="logo-link" aria-label="Make MP3s home"><img src="images/logo.png" alt="Make MP3s home" class="logo" width="40" height="40"></a>
         <div class="hamburger" onclick="this.nextElementSibling.classList.toggle('active')">
             <span></span><span></span><span></span>
         </div>
@@ -828,7 +873,7 @@
                     <div class="up-icon"><i class="fas fa-crown"></i></div>
                     <h3>Unlock Make MP3s Premium</h3>
                     <p>Unlimited downloads, automatic volume leveling, square cover art, and advanced search.</p>
-                    <a href="/premium" class="btn btn-gold">
+                    <a href="/premium" class="btn btn-gold" data-loc="upgrade-prompt">
                         <i class="fas fa-crown"></i> Get Premium
                     </a>
                 </div>
@@ -887,10 +932,15 @@
     <!-- Footer -->
     <footer>
         <div class="footer-bottom">
-            <p>© 2026 Make MP3s | <a href="https://makemp3s.com/legal" style="color:#808080; text-decoration:none;">Terms and Policies</a></p>
-            <a href="https://makemp3s.com/ourstory" style="color:#808080; text-decoration:none; font-weight:bold;">Our Story</a>
+            <p>© <span id="footer-year">2026</span> Make MP3s | <a href="https://makemp3s.com/legal" style="color:#808080; text-decoration:none;">Terms and Policies</a></p>
+            <div class="footer-links">
+                <a href="/playlist-to-mp3">Playlist to MP3</a>
+                <a href="/faq">FAQ</a>
+                <a href="https://makemp3s.com/ourstory" style="font-weight:bold;">Our Story</a>
+            </div>
         </div>
     </footer>
+    <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
 
 <script type="module">
     // ── OS Detection & Smart Download ────────────────────────────────────────
@@ -910,9 +960,9 @@
     function getSmartDownloadHTML(classes) {
         const os = getOS();
         if (os === 'windows') {
-            return `<a href="${WIN_URL}" class="${classes}" download><i class="fab fa-windows"></i> Download for Windows</a>`;
+            return `<a href="${WIN_URL}" class="${classes}" data-loc="account-actions" download><i class="fab fa-windows"></i> Download for Windows</a>`;
         } else if (os === 'mac') {
-            return `<a href="${MAC_URL}" class="${classes}" download><i class="fab fa-apple"></i> Download for Mac</a>`;
+            return `<a href="${MAC_URL}" class="${classes}" data-loc="account-actions" download><i class="fab fa-apple"></i> Download for Mac</a>`;
         } else if (os === 'mobile') {
             return `<span class="${classes}" style="cursor:default;"><i class="fas fa-desktop"></i> Available on Mac and Windows</span>`;
         } else if (os === 'linux') {
