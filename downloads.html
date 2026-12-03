@@ -3,7 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Downloads - Make MP3s</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H11K90Y0CD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H11K90Y0CD');
+    </script>
+
+    <!-- Click tracking for Google Analytics: download_click and premium_click.
+         Reads data-loc on a button (or the nearest element id) to say which button was clicked. -->
+    <script>
+    (function () {
+      function where(a) {
+        var d = a.closest('[data-loc]'); if (d) return d.getAttribute('data-loc');
+        var i = a.closest('[id]'); return i ? i.id : 'page';
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || typeof gtag !== 'function') return;
+        var href = a.getAttribute('href') || '';
+        if (/\.(exe|dmg)(\?|$)/i.test(href)) {
+          var tag = href.match(/\/download\/([^\/]+)\//);
+          gtag('event', 'download_click', {
+            platform: /\.exe/i.test(href) ? 'windows' : 'mac',
+            button_location: where(a),
+            release: /\/releases\/latest\//.test(href) ? 'latest' : (tag ? tag[1] : 'unknown'),
+            transport_type: 'beacon'
+          });
+        } else if (/^(https:\/\/makemp3s\.com)?\/premium\/?([?#]|$)/.test(href)) {
+          gtag('event', 'premium_click', { button_location: where(a), transport_type: 'beacon' });
+        }
+      });
+    })();
+    </script>
+
+    <title>Download Make MP3s for Windows and Mac</title>
+    <meta name="description" content="Download Make MP3s for Windows or Mac and start turning your playlists into MP3 files. Free to try.">
+    <link rel="canonical" href="https://makemp3s.com/downloads">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Make MP3s">
+    <meta property="og:title" content="Download Make MP3s for Windows and Mac">
+    <meta property="og:description" content="Download Make MP3s for Windows or Mac and start turning your playlists into MP3 files. Free to try.">
+    <meta property="og:url" content="https://makemp3s.com/downloads">
+    <meta property="og:image" content="https://makemp3s.com/images/app-screenshot.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Download Make MP3s for Windows and Mac">
+    <meta name="twitter:description" content="Download Make MP3s for Windows or Mac and start turning your playlists into MP3 files. Free to try.">
+    <meta name="twitter:image" content="https://makemp3s.com/images/app-screenshot.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @font-face {
@@ -681,12 +732,19 @@
         .smartscreen-tip:focus .tip-bubble {
             display: block;
         }
+    
+        /* Footer links */
+        .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+        .footer-links a { color: #808080; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        .logo-link { display: flex; align-items: center; }
+        @media (max-width: 768px) { .footer-links { gap: 0.75rem 1rem; justify-content: center; } }
     </style>
 </head>
 <body>
     <!-- Navigation -->
     <nav>
-        <img src="images/logo.png" alt="Logo" class="logo">
+        <a href="/" class="logo-link" aria-label="Make MP3s home"><img src="images/logo.png" alt="Make MP3s home" class="logo" width="40" height="40"></a>
         <div class="hamburger" onclick="this.nextElementSibling.classList.toggle('active')">
             <span></span>
             <span></span>
@@ -725,7 +783,7 @@
                     <p>Compatible with Windows 10 and above</p>
                     <div style="display: flex; justify-content: center; align-items: center;">
                         <span class="dl-with-tip">
-                            <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads-v2.0.1/MakeMP3s-Win-Installer.exe" class="btn" download>Download for Windows</a>
+                            <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads-v2.0.1/MakeMP3s-Win-Installer.exe" class="btn" data-loc="card-windows" download>Download for Windows</a>
                             <span class="smartscreen-tip" tabindex="0">i<span class="tip-bubble">Windows may show a SmartScreen warning since Make MP3s is a new app. Click "More info" then "Run anyway" to continue.</span></span>
                         </span>
                     </div>
@@ -737,7 +795,7 @@
                     <i class="fab fa-apple"></i>
                     <h3>macOS</h3>
                     <p>Compatible with Apple Silicon (M1+)</p>
-                    <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads-v2.0.1/MakeMP3s-Mac-Installer.dmg" class="btn" download>Download for Mac</a>
+                    <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads-v2.0.1/MakeMP3s-Mac-Installer.dmg" class="btn" data-loc="card-mac" download>Download for Mac</a>
                     <div class="version-info">Version 2.0.1 Beta</div>
                 </div>
 
@@ -746,10 +804,12 @@
                     <i class="fas fa-crown"></i>
                     <h3>Premium Edition</h3>
                     <p>Unlimited downloads and advanced features</p>
-                    <a href="/premium" class="btn btn-gold">Get Premium</a>
+                    <a href="/premium" class="btn btn-gold" data-loc="premium-card">Get Premium</a>
                     <div class="version-info">Version 2.0.1</div>
                 </div>
             </div>
+
+            <p class="install-help" style="color:#b0b0b0; font-size:0.9rem; margin: 1.5rem 0 0;">Trouble installing? See the <a href="/faq" style="color:#ffffff;">FAQ</a>, including <a href="/faq#windows-shows-a-smartscreen-warning-is-that-normal" style="color:#ffffff;">the Windows warning</a> and the <a href="/faq#trust" style="color:#ffffff;">safety section</a>.</p>
 
             <p class="legal-note" style="font-size: 0.9rem;">Make MP3s is intended for use with content you own or have the right to download. Please respect applicable copyright laws and the terms of service of any platform you use.</p>
 
@@ -797,7 +857,7 @@
                             <span style="color: #ffffff; font-size: 0.95rem; font-weight: bold;">Version 2.0.0 Beta</span>
                             <span style="color: #808080; font-size: 0.82rem; margin-left: 0.5rem;">September 2026</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem;">
+                        <div style="display: flex; gap: 0.5rem;" data-loc="previous-versions">
                             <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads-v2.0.0/MakeMP3s-Win-Installer.exe" class="btn" style="font-size: 0.8rem; padding: 0.45rem 1rem;" download><i class="fab fa-windows"></i></a>
                             <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads-v2.0.0/MakeMP3s-Mac-Installer.dmg" class="btn" style="font-size: 0.8rem; padding: 0.45rem 1rem;" download><i class="fab fa-apple"></i></a>
                         </div>
@@ -809,7 +869,7 @@
                             <span style="color: #ffffff; font-size: 0.95rem; font-weight: bold;">Version 1.0.1 Beta</span>
                             <span style="color: #808080; font-size: 0.82rem; margin-left: 0.5rem;">July 2026</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem;">
+                        <div style="display: flex; gap: 0.5rem;" data-loc="previous-versions">
                             <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads/MakeMP3s-Win-Installer.exe" class="btn" style="font-size: 0.8rem; padding: 0.45rem 1rem;" download><i class="fab fa-windows"></i></a>
                             <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads/MakeMP3s-Mac-Installer.dmg" class="btn" style="font-size: 0.8rem; padding: 0.45rem 1rem;" download><i class="fab fa-apple"></i></a>
                         </div>
@@ -821,7 +881,7 @@
                             <span style="color: #ffffff; font-size: 0.95rem; font-weight: bold;">Version 1.0.0 Beta</span>
                             <span style="color: #808080; font-size: 0.82rem; margin-left: 0.5rem;">June 2026</span>
                         </div>
-                        <div style="display: flex; gap: 0.5rem;">
+                        <div style="display: flex; gap: 0.5rem;" data-loc="previous-versions">
                             <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads/MakeMP3s-Win-Installer.exe" class="btn" style="font-size: 0.8rem; padding: 0.45rem 1rem;" download><i class="fab fa-windows"></i></a>
                             <a href="https://github.com/MakeMp3s/MakeMp3s.github.io/releases/download/Downloads/MakeMP3s-Mac-Installer.dmg" class="btn" style="font-size: 0.8rem; padding: 0.45rem 1rem;" download><i class="fab fa-apple"></i></a>
                         </div>
@@ -835,10 +895,15 @@
     <!-- Footer -->
     <footer>
         <div class="footer-bottom">
-            <p>© 2025 Make MP3s | <a href="https://makemp3s.com/legal" style="color: #808080; text-decoration: none;">Terms and Policies</a></p>
-            <a href="https://makemp3s.com/ourstory" style="color: #808080; text-decoration: none; font-weight: bold;">Our Story</a>
+            <p>© <span id="footer-year">2026</span> Make MP3s | <a href="https://makemp3s.com/legal" style="color:#808080; text-decoration:none;">Terms and Policies</a></p>
+            <div class="footer-links">
+                <a href="/playlist-to-mp3">Playlist to MP3</a>
+                <a href="/faq">FAQ</a>
+                <a href="https://makemp3s.com/ourstory" style="font-weight:bold;">Our Story</a>
+            </div>
         </div>
     </footer>
+    <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
 	<!-- Modal -->
 	<div id="auth-modal" class="modal-overlay">
 		<div class="modal-box">
