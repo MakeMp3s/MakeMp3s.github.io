@@ -3,7 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>get premium – make mp3s</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H11K90Y0CD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H11K90Y0CD');
+    </script>
+
+    <!-- Click tracking for Google Analytics: download_click and premium_click.
+         Reads data-loc on a button (or the nearest element id) to say which button was clicked. -->
+    <script>
+    (function () {
+      function where(a) {
+        var d = a.closest('[data-loc]'); if (d) return d.getAttribute('data-loc');
+        var i = a.closest('[id]'); return i ? i.id : 'page';
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || typeof gtag !== 'function') return;
+        var href = a.getAttribute('href') || '';
+        if (/\.(exe|dmg)(\?|$)/i.test(href)) {
+          var tag = href.match(/\/download\/([^\/]+)\//);
+          gtag('event', 'download_click', {
+            platform: /\.exe/i.test(href) ? 'windows' : 'mac',
+            button_location: where(a),
+            release: /\/releases\/latest\//.test(href) ? 'latest' : (tag ? tag[1] : 'unknown'),
+            transport_type: 'beacon'
+          });
+        } else if (/^(https:\/\/makemp3s\.com)?\/premium\/?([?#]|$)/.test(href)) {
+          gtag('event', 'premium_click', { button_location: where(a), transport_type: 'beacon' });
+        }
+      });
+    })();
+    </script>
+
+    <title>Get Make MP3s Premium - Lifetime or Monthly</title>
+    <meta name="description" content="Unlock unlimited downloads, Sync Library and more with Make MP3s Premium. One-time lifetime access or monthly.">
+    <link rel="canonical" href="https://makemp3s.com/premium">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Make MP3s">
+    <meta property="og:title" content="Get Make MP3s Premium - Lifetime or Monthly">
+    <meta property="og:description" content="Unlock unlimited downloads, Sync Library and more with Make MP3s Premium. One-time lifetime access or monthly.">
+    <meta property="og:url" content="https://makemp3s.com/premium">
+    <meta property="og:image" content="https://makemp3s.com/images/app-screenshot.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Get Make MP3s Premium - Lifetime or Monthly">
+    <meta name="twitter:description" content="Unlock unlimited downloads, Sync Library and more with Make MP3s Premium. One-time lifetime access or monthly.">
+    <meta name="twitter:image" content="https://makemp3s.com/images/app-screenshot.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @font-face {
@@ -643,21 +694,28 @@
                 z-index: -1;
             }
         }
+    
+        /* Footer links */
+        .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+        .footer-links a { color: #808080; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+        .logo-link { display: flex; align-items: center; }
+        @media (max-width: 768px) { .footer-links { gap: 0.75rem 1rem; justify-content: center; } }
     </style>
 </head>
 <body>
 
     <!-- Navigation -->
     <nav>
-        <img src="images/logo.png" alt="Logo" class="logo">
+        <a href="/" class="logo-link" aria-label="Make MP3s home"><img src="images/logo.png" alt="Make MP3s home" class="logo" width="40" height="40"></a>
         <div class="hamburger" onclick="this.nextElementSibling.classList.toggle('active')">
             <span></span><span></span><span></span>
         </div>
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="downloads.html">Downloads</a></li>
-            <li><a href="donate.html">Donate</a></li>
-            <li><a href="feedback.html">Feedback & Contact</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/downloads">Downloads</a></li>
+            <li><a href="/donate">Donate</a></li>
+            <li><a href="/feedback">Feedback & Contact</a></li>
         </ul>
         <div class="nav-icons">
             <div class="account-container" style="position: relative; display: inline-block;">
@@ -777,10 +835,15 @@
     <!-- Footer -->
     <footer id="main-footer" style="display:none;">
         <div class="footer-bottom">
-            <p>© 2026 Make MP3s | <a href="https://makemp3s.com/legal" style="color:#808080; text-decoration:none;">Terms and Policies</a></p>
-            <a href="https://makemp3s.com/ourstory" style="color:#808080; text-decoration:none; font-weight:bold;">Our Story</a>
+            <p>© <span id="footer-year">2026</span> Make MP3s | <a href="https://makemp3s.com/legal" style="color:#808080; text-decoration:none;">Terms and Policies</a></p>
+            <div class="footer-links">
+                <a href="/playlist-to-mp3">Playlist to MP3</a>
+                <a href="/faq">FAQ</a>
+                <a href="https://makemp3s.com/ourstory" style="font-weight:bold;">Our Story</a>
+            </div>
         </div>
     </footer>
+    <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -820,6 +883,9 @@
         let url = checkoutUrls[plan];
         if (user && user.email) {
             url += `?checkout[email]=${encodeURIComponent(user.email)}`;
+        }
+        if (typeof gtag === 'function') {
+            gtag('event', 'checkout_click', { plan: plan, button_location: 'premium-plans', transport_type: 'beacon' });
         }
         window.open(url, '_blank');
     };
@@ -867,7 +933,7 @@
                     <div class="dropdown-sub">Plan: <span style="color:${planColor}; font-weight:bold;">${planLabel}</span></div>
                 </div>
                 <div style="padding: 0.4rem 0.5rem 0.5rem;">
-                    <a href="account-settings.html" class="dropdown-btn dropdown-btn-gold">
+                    <a href="/account-settings" class="dropdown-btn dropdown-btn-gold">
                         <i class="fas fa-user-cog"></i> Account Settings
                     </a>
                     <button onclick="handleLogout()" class="dropdown-btn dropdown-btn-grey">
