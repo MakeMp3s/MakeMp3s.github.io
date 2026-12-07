@@ -40,25 +40,29 @@ export default async function handler(req, res) {
     const signature = req.headers['x-signature'];
     const secret = process.env.LEMON_SQUEEZY_WEBHOOK_SECRET;
 
+    // Fail closed: without a secret or a signature we cannot trust the request.
+    if (!secret) {
+      console.error('❌ LEMON_SQUEEZY_WEBHOOK_SECRET is not set - refusing all webhooks');
+      return res.status(500).json({ error: 'Webhook not configured' });
+    }
+    if (!signature) {
+      console.error('❌ Missing signature');
+      return res.status(401).json({ error: 'Missing signature' });
+    }
+
     // 2. CAPTURE the raw body buffer
     const rawBody = await getRawBody(req);
 
     // 3. VERIFY signature using the RAW buffer
-    if (secret && signature) {
-      const hmac = crypto.createHmac('sha256', secret);
-      const digest = hmac.update(rawBody).digest('hex');
+    const digest = crypto.createHmac('sha256', secret).update(rawBody).digest();
+    const sigBuf = Buffer.from(String(signature), 'hex');
 
-      const isValid = crypto.timingSafeEqual(
-        Buffer.from(signature, 'hex'),
-        Buffer.from(digest, 'hex')
-      );
-
-      if (!isValid) {
-        console.error('❌ Invalid signature');
-        return res.status(401).json({ error: 'Invalid signature' });
-      }
-      console.log('✅ Signature verified');
+    // timingSafeEqual throws if the lengths differ, so check length first
+    if (sigBuf.length !== digest.length || !crypto.timingSafeEqual(sigBuf, digest)) {
+      console.error('❌ Invalid signature');
+      return res.status(401).json({ error: 'Invalid signature' });
     }
+    console.log('✅ Signature verified');
 
     // 4. PARSE the body manually now that verification is done
     const event = JSON.parse(rawBody.toString());
