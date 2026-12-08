@@ -262,7 +262,7 @@
         body {
             font-family: Helvetica, 'Segoe UI', Arial, sans-serif;
             background-color: #1a1a1a;
-            background-image: url('images/boombox.jpg');
+            background-image: url('images/paper-bg.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -700,7 +700,7 @@
                 position: fixed;
                 top: 0; left: 0;
                 width: 100%; height: 100%;
-                background-image: url('images/boombox.jpg');
+                background-image: url('images/paper-bg.jpg');
                 background-size: cover;
                 background-position: center;
                 z-index: -1;
@@ -711,7 +711,7 @@
         /* ── SEO page layout (matches Learn More) ───────────────── */
         .content-wrapper {
             flex: 1;
-            max-width: 1200px;
+            max-width: 860px;
             margin: 1.5rem auto;
             padding: 3rem 4rem 4rem;
             width: 100%;
@@ -842,19 +842,6 @@
             aspect-ratio: 1 / 1; object-fit: contain; margin: 1.75rem auto 0;
         }
 
-        .why-row { display: flex; align-items: center; gap: 3rem; }
-        .why-row .app-shot { flex: 0 0 auto; width: 20vw; min-width: 280px; max-width: 450px; margin: 0; }
-        .why-text { flex: 1; }
-        @media (max-width: 768px) {
-            .why-row { flex-direction: column; gap: 1.5rem; }
-            .why-row .app-shot { width: 100%; min-width: 0; max-width: 320px; }
-        }
-
-        .prem-spin { flex: 0 0 auto; width: 18vw; height: 18vw; min-width: 260px; min-height: 260px; display: block; margin: 0 -50px; position: relative; z-index: 1; }
-        .prem-spin img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; }
-        .prem-spin img:hover { transform: scale(1.1); }
-        @media (max-width: 768px) { .prem-spin { width: 220px; height: 220px; min-width: 0; min-height: 0; margin: -1rem 0; } }
-        
         .phone-note {
             display: none; margin-top: 1.25rem; padding: 1rem 1.25rem;
             background-color: rgba(212,175,55,0.07); border: 1px solid rgba(212,175,55,0.22);
@@ -913,9 +900,10 @@
         <!-- Header -->
         <div class="page-header">
             <h1>Playlist to MP3 <br>Turn your playlists into files you keep</h1>
-            <p>Make MP3s is a desktop app for Windows and Mac that works as a playlist converter and downloader. It turns your Spotify, Apple Music, YouTube and YouTube Music playlists into MP3 files, a whole playlist at once, ready for your computer, phone, USB drive, iPod or MP3 player and more.</p>
+            <p>Make MP3s is a desktop app for Windows and Mac that works as a playlist converter and downloader. It turns your Spotify, Apple Music, YouTube and YouTube Music playlists into MP3 files, a whole playlist at once, ready for your computer, phone, USB drive, iPod or MP3 player.</p>
             <div class="cta-row">
                 <span class="dl-slot" id="hero-dl-btn"></span>
+                <a href="#how-it-works" class="btn btn-outline">See how it works</a>
             </div>
             <p class="microcopy">No card or email needed. Windows 10+ and Mac (Apple Silicon). Currently in Beta.</p>
 
@@ -934,20 +922,13 @@
                 </ul>
             </div>
 
+            <img class="app-shot" src="images/app-screenshot.png" alt="Make MP3s desktop app converting a playlist to MP3 files" width="360" height="360">
         </div>
 
         <!-- Why files -->
         <div class="section">
-            <div class="why-row">
-                <img class="app-shot" src="images/app-screenshot.png" alt="Make MP3s desktop app converting a playlist to MP3 files" width="360" height="360">
-                <div class="why-text">
-                    <h2>Why keep your music as files?</h2>
-                    <p>Streaming is great for finding music, but your playlists live inside someone else's app. Songs get pulled, catalogs change and prices go up. Files stay on your drive until you delete them, and they play offline on whatever player you own.</p>
-                    <div class="cta-row" style="justify-content:flex-start;">
-                        <span class="dl-slot" id="why-dl-btn"></span>
-                    </div>
-                </div>
-            </div>
+            <h2>Why keep your music as files?</h2>
+            <p>Streaming is great for finding music, but your playlists live inside someone else's app. Songs get pulled, catalogs change and prices go up. Files stay on your drive until you delete them, and they play offline on whatever player you own.</p>
         </div>
 
         <!-- How it works -->
@@ -1025,6 +1006,19 @@
             </ul>
         </div>
 
+        <!-- Quality -->
+        <div class="section">
+            <h2 id="quality">Which quality setting should you pick?</h2>
+            <p>Make MP3s can export at 128, 192, 256 or 320 kbps. Here's roughly what a 4-minute song weighs at each setting.</p>
+            <div class="quality-grid">
+                <div class="quality-item"><strong>128 kbps</strong>Quick. About 3.8 MB.</div>
+                <div class="quality-item"><strong>192 kbps</strong>Standard. About 5.8 MB.</div>
+                <div class="quality-item"><strong>256 kbps</strong>HQ. About 7.7 MB.</div>
+                <div class="quality-item"><strong>320 kbps</strong>HQ Max. About 9.6 MB, the highest setting MP3 offers.</div>
+            </div>
+            <p>A higher setting can't make a lower-quality source sound better, so the original audio still sets the ceiling. If you're not sure, 256 or 320 is a safe choice for most listening. Pick 128 or 192 when space on a small player matters more. You can change it any time, and every option is included in the free tier. You can see <a href="/learn-more">every audio setting explained</a> on our Learn More page.</p>
+        </div>
+
         <!-- Sync Library (most space) -->
         <div class="section">
             <div class="feature-logo-row">
@@ -1043,19 +1037,6 @@
             <div class="cta-row" style="justify-content:flex-start;">
                 <span class="dl-slot" id="sync-dl-btn"></span>
             </div>
-        </div>
-
-        <!-- Quality -->
-        <div class="section">
-            <h2 id="quality">Which quality setting should you pick?</h2>
-            <p>Make MP3s can export at 128, 192, 256 or 320 kbps. Here's roughly what a 4-minute song weighs at each setting.</p>
-            <div class="quality-grid">
-                <div class="quality-item"><strong>128 kbps</strong>Quick. About 3.8 MB.</div>
-                <div class="quality-item"><strong>192 kbps</strong>Standard. About 5.8 MB.</div>
-                <div class="quality-item"><strong>256 kbps</strong>HQ. About 7.7 MB.</div>
-                <div class="quality-item"><strong>320 kbps</strong>HQ Max. About 9.6 MB, the highest setting MP3 offers.</div>
-            </div>
-            <p>A higher setting can't make a lower-quality source sound better, so the original audio still sets the ceiling. If you're not sure, 256 or 320 is a safe choice for most listening. Pick 128 or 192 when space on a small player matters more. You can change it any time, and every option is included in the free tier. You can see <a href="/learn-more">every audio setting explained</a> on our Learn More page.</p>
         </div>
 
         <!-- Edit in batches -->
@@ -1110,22 +1091,17 @@
 
         <!-- Free / Premium -->
         <div class="section">
-            <div class="why-row">
-                <a href="/premium" class="prem-spin" data-loc="premium-image"><img src="images/prem-spin.gif" alt="Premium Animation" width="260" height="260"></a>
-                <div class="why-text">
-                    <h2>What's free and what's Premium</h2>
-                    <ul class="bullet-list">
-                        <li><div>Try every feature free for your first 24 hours or 100 songs, whichever comes first. No card or email needed.</div></li>
-                        <li><div>After the trial, the free tier gives you 10 downloads a day, along with audio quality options, cover art, silence trimming, download stats and the explicit-content option.</div></li>
-                        <li><div>Premium unlocks unlimited downloads, Sync Library, Edit Music, Auto Volume and Square Crop Cover Art. <a href="https://makemp3s.com/premium">See pricing</a>.</div></li>
-                    </ul>
-                    <p>Refunds are covered in our <a href="https://makemp3s.com/refund-policy">refund policy</a>.</p>
-                    <div class="cta-row" style="justify-content:flex-start;">
-                        <a href="/premium" class="btn btn-gold" data-loc="premium-section"><i class="fas fa-crown"></i> Get Premium Edition</a>
-                    </div>
-                    <p class="legal-note" style="margin-top:0.9rem;">Use Make MP3s only with music you own or have the right to download. See our <a href="https://makemp3s.com/legal">Terms</a>.</p>
-                </div>
+            <h2>What's free and what's Premium</h2>
+            <ul class="bullet-list">
+                <li><div>Try every feature free for your first 24 hours or 100 songs, whichever comes first. No card or email needed.</div></li>
+                <li><div>After the trial, the free tier gives you 10 downloads a day, along with audio quality options, cover art, silence trimming, download stats and the explicit-content option.</div></li>
+                <li><div>Premium unlocks unlimited downloads, Sync Library, Edit Music, Auto Volume and Square Crop Cover Art. <a href="https://makemp3s.com/premium">See pricing</a>.</div></li>
+            </ul>
+            <p>Refunds are covered in our <a href="https://makemp3s.com/refund-policy">refund policy</a>.</p>
+            <div class="cta-row" style="justify-content:flex-start;">
+                <a href="/premium" class="btn btn-gold" data-loc="premium-section"><i class="fas fa-crown"></i> Get Premium Edition</a>
             </div>
+            <p class="legal-note" style="margin-top:0.9rem;">Use Make MP3s only with music you own or have the right to download. See our <a href="https://makemp3s.com/legal">Terms</a>.</p>
         </div>
 
         <!-- Who makes it -->
@@ -1316,7 +1292,6 @@
         }
 
         build('hero-dl-btn');
-        build('why-dl-btn');
         build('sync-dl-btn');
         build('works-dl-btn');
         build('bottom-dl-btn');
