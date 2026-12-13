@@ -712,7 +712,7 @@
         .content-wrapper {
             flex: 1;
             max-width: 1200px;
-            margin: 1.5rem auto;
+            margin: 0.5rem auto 1.5rem;
             padding: 3rem 4rem 4rem;
             width: 100%;
             background-color: rgba(35, 35, 35, 0.45);
@@ -720,11 +720,8 @@
             border-radius: 16px;
         }
 
-        .page-header {
-            margin-bottom: 2.5rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.07);
-        }
+        .hero-wrap { max-width: 1200px; width: 100%; margin: 1.5rem auto 0; padding: 2rem 4rem 1.5rem; }
+        .page-header { margin-bottom: 0; }
 
         .page-header h1 { text-align: center; font-size: 2.1rem; font-weight: 400; line-height: 1.25; margin-bottom: 0.75rem; }
         .page-header p { color: #b0b0b0; font-size: 1.05rem; line-height: 1.8; }
@@ -877,7 +874,9 @@
         @media (max-width: 768px) {
             .content-wrapper { padding: 2rem 1.25rem 3rem; margin: 1rem 0.75rem; width: auto; }
             .page-header h1 { font-size: 1.65rem; }
-            .footer-links { gap: 0.75rem 1rem; }
+            .hero-wrap { padding: 1.5rem 1.25rem 1rem; margin-top: 0.5rem; }
+            .footer-links { gap: 0.75rem 1rem; justify-content: center; }
+            .footer-bottom { flex-direction: column; gap: 1rem; }
         }
 
     </style>
@@ -908,16 +907,15 @@
         </div>
     </nav>
 
-    <div class="content-wrapper">
-
-        <!-- Header -->
+    <!-- Header (sits on the background, outside the box) -->
+    <div class="hero-wrap">
         <div class="page-header">
-            <h1>Playlist to MP3 <br>Turn your playlists into files you keep</h1>
-            <p>Make MP3s is a desktop app for Windows and Mac that works as a playlist converter and downloader. It turns your Spotify, Apple Music, YouTube and YouTube Music playlists into MP3 files, a whole playlist at once, ready for your computer, phone, USB drive, iPod or MP3 player and more.</p>
+            <h1>Playlist to MP3 Converter</h1>
+            <p>Make MP3s is a playlist converter and downloader for Windows and Mac. Turn whole Spotify, Apple Music, YouTube and YouTube Music playlists into MP3 files for any device.</p>
             <div class="cta-row">
                 <span class="dl-slot" id="hero-dl-btn"></span>
             </div>
-            <p class="microcopy">No card or email needed. Windows 10+ and Mac (Apple Silicon). Currently in Beta.</p>
+            <p class="microcopy">Windows 10+ and Mac M1+ (Apple Silicon). Currently in Beta.</p>
 
             <!-- Shown on phones only (see CSS). Lets mobile visitors send the page to their computer. -->
             <div class="phone-note">
@@ -926,38 +924,28 @@
                 <a href="mailto:?subject=Make%20MP3s%20for%20my%20computer&amp;body=Open%20this%20on%20your%20computer%20to%20download%20Make%20MP3s.%20https%3A%2F%2Fmakemp3s.com%2Fplaylist-to-mp3" class="btn btn-outline" id="send-link-btn"><i class="fas fa-paper-plane"></i> Send myself the link</a>
             </div>
 
-            <div class="compat-box">
-                <strong>Compatibility</strong>
-                <ul>
-                    <li>Works on Windows 10 or newer, and on Macs with Apple Silicon (M1 or newer).</li>
-                    <li>Intel Macs and Linux aren't supported yet. We're working on wider support.</li>
-                </ul>
-            </div>
 
         </div>
+    </div>
 
-        <!-- Why files -->
-        <div class="section">
+    <div class="content-wrapper">
+
+        <!-- How it works (with photo and download button) -->
+        <div class="section" id="how-it-works-wrap">
             <div class="why-row">
                 <img class="app-shot" src="images/app-screenshot.png" alt="Make MP3s desktop app converting a playlist to MP3 files" width="360" height="360">
                 <div class="why-text">
-                    <h2>Why keep your music as files?</h2>
-                    <p>Streaming is great for finding music, but your playlists live inside someone else's app. Songs get pulled, catalogs change and prices go up. Files stay on your drive until you delete them, and they play offline on whatever player you own.</p>
+                    <h2 id="how-it-works">How it works</h2>
+                    <ol class="steps">
+                        <li><div>Open your playlist on Spotify, Apple Music, YouTube or YouTube Music and copy its link.</div></li>
+                        <li><div>Paste the link into Make MP3s, choose a folder, and pick an export setting up to 320 kbps.</div></li>
+                        <li><div>Make MP3s reads your playlist, finds matching audio online and converts each song to an MP3 file with album art, tags and metadata.</div></li>
+                    </ol>
                     <div class="cta-row" style="justify-content:flex-start;">
                         <span class="dl-slot" id="why-dl-btn"></span>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- How it works -->
-        <div class="section" id="how-it-works-wrap">
-            <h2 id="how-it-works">How it works</h2>
-            <ol class="steps">
-                <li><div>Open your playlist on Spotify, Apple Music, YouTube or YouTube Music and copy its link.</div></li>
-                <li><div>Paste the link into Make MP3s, choose a folder, and pick an export setting up to 320 kbps.</div></li>
-                <li><div>Make MP3s reads your playlist, finds matching audio online and converts each song to an MP3 file with album art, tags and metadata.</div></li>
-            </ol>
         </div>
 
         <!-- ============================================================
@@ -996,33 +984,17 @@
         </div>
         </div>
 
-        <!-- ============================================================
-             DEMO VIDEO PLACEHOLDER
-             When the video is ready, replace this comment with the block below
-             (put it right after the How it works steps), then add VideoObject
-             structured data and use the keyword in the YouTube title.
-
-             <div class="section">
-                 <h2>Watch it work</h2>
-                 <div class="video-wrap">
-                     <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
-                             title="Make MP3s demo - playlist to MP3"
-                             loading="lazy" allowfullscreen
-                             allow="accelerometer; encrypted-media; picture-in-picture"></iframe>
-                 </div>
-             </div>
-             ============================================================ -->
-
-        <!-- What's in each file -->
+        <!-- Quality -->
         <div class="section">
-            <h2>What you get in each file</h2>
-            <p>Every song is saved as an MP3 with its album art, tags and metadata, so it shows up properly in your music app or on your player.</p>
-            <ul class="bullet-list">
-                <li><div>Cover art can be turned on or off in Settings.</div></li>
-                <li><div>If a playlist includes music videos, Make MP3s can look for audio-only versions, so skits and intros don't interrupt your listening.</div></li>
-                <li><div>When a track has both versions, you can choose whether to prefer the explicit or the clean one.</div></li>
-                <li><div>You pick the folder, and you get a summary after each batch with success rates and any errors.</div></li>
-            </ul>
+            <h2 id="quality">Which quality setting should you pick?</h2>
+            <p>Make MP3s can export at 128, 192, 256 or 320 kbps. Here's roughly what a 4-minute song weighs at each setting.</p>
+            <div class="quality-grid">
+                <div class="quality-item"><strong>128 kbps</strong>Quick. About 3.8 MB.</div>
+                <div class="quality-item"><strong>192 kbps</strong>Standard. About 5.8 MB.</div>
+                <div class="quality-item"><strong>256 kbps</strong>HQ. About 7.7 MB.</div>
+                <div class="quality-item"><strong>320 kbps</strong>HQ Max. About 9.6 MB, the highest setting MP3 offers.</div>
+            </div>
+            <p>A higher setting can't make a lower-quality source sound better, so the original audio still sets the ceiling. If you're not sure, 256 or 320 is a safe choice for most listening. Pick 128 or 192 when space on a small player matters more. You can change it any time, and every option is included in the free tier. You can see <a href="/learn-more">every audio setting explained</a> on our Learn More page.</p>
         </div>
 
         <!-- Sync Library (most space) -->
@@ -1045,24 +1017,71 @@
             </div>
         </div>
 
-        <!-- Quality -->
+        <!-- Free Edition -->
         <div class="section">
-            <h2 id="quality">Which quality setting should you pick?</h2>
-            <p>Make MP3s can export at 128, 192, 256 or 320 kbps. Here's roughly what a 4-minute song weighs at each setting.</p>
-            <div class="quality-grid">
-                <div class="quality-item"><strong>128 kbps</strong>Quick. About 3.8 MB.</div>
-                <div class="quality-item"><strong>192 kbps</strong>Standard. About 5.8 MB.</div>
-                <div class="quality-item"><strong>256 kbps</strong>HQ. About 7.7 MB.</div>
-                <div class="quality-item"><strong>320 kbps</strong>HQ Max. About 9.6 MB, the highest setting MP3 offers.</div>
+            <h2>Free Edition (Beta)</h2>
+            <p>Convert your favorite songs or entire playlists from Spotify, Apple Music, YouTube and YouTube Music into MP3 files you keep. Every feature is free to try for your first 24 hours or 100 songs, whichever comes first, with no card or email needed.</p>
+            <p>After the trial, the free tier stays free with 10 downloads a day, along with audio quality options, cover art, silence trimming, download stats and the explicit-content option. When a track has both versions, you can choose whether to prefer the explicit or the clean one.</p>
+            <div class="cta-row" style="justify-content:flex-start;">
+                <span class="dl-slot" id="free-dl-btn"></span>
             </div>
-            <p>A higher setting can't make a lower-quality source sound better, so the original audio still sets the ceiling. If you're not sure, 256 or 320 is a safe choice for most listening. Pick 128 or 192 when space on a small player matters more. You can change it any time, and every option is included in the free tier. You can see <a href="/learn-more">every audio setting explained</a> on our Learn More page.</p>
         </div>
+
+        <!-- Free / Premium -->
+        <div class="section">
+            <div class="why-row">
+                <a href="/premium" class="prem-spin" data-loc="premium-image"><img src="images/prem-spin.gif" alt="Premium Animation" width="260" height="260"></a>
+                <div class="why-text">
+                    <h2>Make MP3s Premium Edition</h2>
+                    <p>Premium Edition takes the free tier further, with Sync Library plus:</p>
+                    <ul class="bullet-list">
+                        <li><div><strong>Unlimited downloads</strong>, with no daily limit.</div></li>
+                        <li><div><strong>Auto Volume</strong>, automatic volume leveling so your songs play at a steady level.</div></li>
+                        <li><div><strong>Square Crop Cover Art</strong>, for clean square album art.</div></li>
+                        <li><div><strong>Edit Music</strong>, to even out volume and trim dead air across songs you've already downloaded.</div></li>
+                    </ul>
+                    <p>Every feature is free to try for your first 24 hours or 100 songs, so you can see what Premium does before you decide. <a href="https://makemp3s.com/premium">See pricing</a>. Refunds are covered in our <a href="https://makemp3s.com/refund-policy">refund policy</a>.</p>
+                    <div class="cta-row" style="justify-content:flex-start;">
+                        <a href="/premium" class="btn btn-gold" data-loc="premium-section"><i class="fas fa-crown"></i> Get Premium Edition</a>
+                    </div>
+                    <p class="legal-note" style="margin-top:0.9rem;">Use Make MP3s only with music you own or have the right to download. See our <a href="https://makemp3s.com/legal">Terms</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             DEMO VIDEO PLACEHOLDER
+             When the video is ready, replace this comment with the block below
+             (put it right after the How it works steps), then add VideoObject
+             structured data and use the keyword in the YouTube title.
+
+             <div class="section">
+                 <h2>Watch it work</h2>
+                 <div class="video-wrap">
+                     <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                             title="Make MP3s demo - playlist to MP3"
+                             loading="lazy" allowfullscreen
+                             allow="accelerometer; encrypted-media; picture-in-picture"></iframe>
+                 </div>
+             </div>
+             ============================================================ -->
 
         <!-- Edit in batches -->
         <div class="section">
             <h2>Edit your music in batches</h2>
             <p><span class="premium-badge"><i class="fas fa-crown"></i> Premium</span></p>
             <p>Edit Music works on songs you've already downloaded. Pick a folder or a few files, and it can even out the volume and trim dead air from the start and end of tracks across the whole batch. We explain <a href="/learn-more">how Edit Music works</a> in more detail on our Learn More page.</p>
+        </div>
+
+        <!-- What's in each file -->
+        <div class="section">
+            <h2>What you get in each file</h2>
+            <p>Every song is saved as an MP3 with its album art, tags and metadata, so it shows up properly in your music app or on your player.</p>
+            <ul class="bullet-list">
+                <li><div>Cover art can be turned on or off in Settings.</div></li>
+                <li><div>If a playlist includes music videos, Make MP3s can look for audio-only versions, so skits and intros don't interrupt your listening.</div></li>
+                <li><div>You pick the folder, and you get a summary after each batch with success rates and any errors.</div></li>
+            </ul>
         </div>
 
         <!-- Devices -->
@@ -1106,26 +1125,6 @@
             <h2>Is Make MP3s safe to install?</h2>
             <p>The Windows installer is code-signed with a certificate from Certum, and the Mac version is signed using Apple's developer tools. Because Make MP3s is a newer app, Windows may still show a SmartScreen warning the first time you run it. If it does, click More info, then Run anyway.</p>
             <p>We don't track what you download or sell your data. The details are in our <a href="https://makemp3s.com/legal">Privacy Policy</a>.</p>
-        </div>
-
-        <!-- Free / Premium -->
-        <div class="section">
-            <div class="why-row">
-                <a href="/premium" class="prem-spin" data-loc="premium-image"><img src="images/prem-spin.gif" alt="Premium Animation" width="260" height="260"></a>
-                <div class="why-text">
-                    <h2>What's free and what's Premium</h2>
-                    <ul class="bullet-list">
-                        <li><div>Try every feature free for your first 24 hours or 100 songs, whichever comes first. No card or email needed.</div></li>
-                        <li><div>After the trial, the free tier gives you 10 downloads a day, along with audio quality options, cover art, silence trimming, download stats and the explicit-content option.</div></li>
-                        <li><div>Premium unlocks unlimited downloads, Sync Library, Edit Music, Auto Volume and Square Crop Cover Art. <a href="https://makemp3s.com/premium">See pricing</a>.</div></li>
-                    </ul>
-                    <p>Refunds are covered in our <a href="https://makemp3s.com/refund-policy">refund policy</a>.</p>
-                    <div class="cta-row" style="justify-content:flex-start;">
-                        <a href="/premium" class="btn btn-gold" data-loc="premium-section"><i class="fas fa-crown"></i> Get Premium Edition</a>
-                    </div>
-                    <p class="legal-note" style="margin-top:0.9rem;">Use Make MP3s only with music you own or have the right to download. See our <a href="https://makemp3s.com/legal">Terms</a>.</p>
-                </div>
-            </div>
         </div>
 
         <!-- Who makes it -->
@@ -1279,21 +1278,22 @@
             return 'unknown';
         }
 
-        function build(id) {
+        function build(id, label) {
             const slot = document.getElementById(id);
             if (!slot) return;
             const os = getOS();
             const isDesktop = os === 'windows' || os === 'mac';
+            const text = label || LABEL;
             const wrap = document.createElement('span');
             wrap.className = 'dl-slot';
             wrap.setAttribute('data-loc', id);
             const el = document.createElement(isDesktop ? 'a' : 'span');
             el.className = 'btn btn-blue';
-            if (os === 'windows') { el.href = WIN_URL; el.setAttribute('download', ''); el.innerHTML = LABEL; }
-            else if (os === 'mac') { el.href = MAC_URL; el.setAttribute('download', ''); el.innerHTML = LABEL; }
+            if (os === 'windows') { el.href = WIN_URL; el.setAttribute('download', ''); el.innerHTML = text; }
+            else if (os === 'mac') { el.href = MAC_URL; el.setAttribute('download', ''); el.innerHTML = text; }
             else if (os === 'mobile') {
                 el.style.cursor = 'pointer';
-                el.innerHTML = LABEL;
+                el.innerHTML = text;
                 el.addEventListener('click', function() {
                     const msg = wrap.parentElement.querySelector('.mobile-dl-note');
                     if (msg) {
@@ -1304,7 +1304,7 @@
                 });
             }
             else if (os === 'linux') { el.style.cursor = 'default'; el.innerHTML = '<i class="fab fa-linux"></i> Linux version coming soon'; }
-            else { el.href = '/downloads'; el.innerHTML = LABEL; }
+            else { el.href = '/downloads'; el.innerHTML = text; }
             wrap.appendChild(el);
             slot.replaceWith(wrap);
             if (os === 'mobile') {
@@ -1316,7 +1316,8 @@
         }
 
         build('hero-dl-btn');
-        build('why-dl-btn');
+        build('why-dl-btn', '<i class="fas fa-download"></i> Download Make MP3s');
+        build('free-dl-btn', '<i class="fas fa-download"></i> Download Make MP3s');
         build('sync-dl-btn');
         build('works-dl-btn');
         build('bottom-dl-btn');
