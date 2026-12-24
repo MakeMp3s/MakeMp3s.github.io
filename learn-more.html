@@ -251,7 +251,7 @@
         .content-wrapper {
             flex: 1;
             max-width: 860px;
-            margin: 1.5rem auto;
+            margin: 0.5rem auto 1.5rem;
             padding: 3rem 5rem 4rem;
             width: 100%;
             background-color: rgba(35, 35, 35, 0.45);
@@ -260,16 +260,15 @@
         }
 
         /* ── Page Header ─────────────────────────────────────────── */
-        .page-header {
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.07);
-        }
+        /* Header sits on the background, outside the box (same as /playlist-to-mp3) */
+        .hero-wrap { max-width: 1200px; width: 100%; margin: 0.5rem auto 0; padding: 4rem 4rem; }
+        .page-header { margin-bottom: 0; }
 
         .page-header h1 {
             text-align: center;
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             font-weight: 400;
+            line-height: 1.25;
             margin-bottom: 0.75rem;
         }
 
@@ -813,6 +812,8 @@
             .nav-links.active { display: flex; }
             .nav-icons { gap: 1rem; }
             .content-wrapper { padding: 2rem 1.25rem 5rem; }
+            .page-header h1 { font-size: 1.8rem; }
+            .hero-wrap { padding: 1.5rem 1.25rem 1rem; margin-top: 0.5rem; }
             .plan-grid { grid-template-columns: 1fr; }
             .quality-grid { grid-template-columns: 1fr 1fr; }
         }
@@ -866,13 +867,15 @@
         </div>
     </nav>
 
-    <div class="content-wrapper">
-
-        <!-- Page Header -->
+    <!-- Header (sits on the background, outside the box) -->
+    <div class="hero-wrap">
         <div class="page-header">
             <h1>Learn More</h1>
-            <p>Make MP3s lets you turn your playlists into MP3 files and keep your music collection up to date - here's everything you need to know.</p>
+            <p>Make MP3s lets you turn your playlists into MP3 files and keep your music collection up to date.<br>Here's everything you need to know.</p>
         </div>
+    </div>
+
+    <div class="content-wrapper">
 
         <!-- Free vs Premium -->
         <div class="section">
@@ -962,7 +965,7 @@
                     <div>Click <strong>Add</strong> - your playlist will appear in the Sync Library list</div>
                 </li>
                 <li>
-                    <div style="display:flex; align-items:flex-start; justify-content:flex-start; gap:0.75rem;">
+                    <div style="display:flex; align-items:center; justify-content:flex-start; gap:0.75rem;">
                         <div>Click <strong>Sync</strong> to download all songs to your selected folder</div>
                         <img src="images/sync2-but.png" alt="Sync button" style="height:52px; width:auto; border-radius:6px; flex-shrink:0;">
                     </div>
