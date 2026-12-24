@@ -839,7 +839,7 @@
             border-radius: 16px;
         }
 
-        .hero-wrap { max-width: 1200px; width: 100%; margin: 1.5rem auto 0; padding: 2rem 4rem 3rem; }
+        .hero-wrap { max-width: 1200px; width: 100%; margin: 0.5rem auto 0; padding: 4rem 4rem 5.5rem; }
         .page-header { margin-bottom: 0; }
 
         .page-header h1 { text-align: center; font-size: 2.5rem; font-weight: 400; line-height: 1.25; margin-bottom: 0.75rem; }
@@ -850,6 +850,26 @@
         .page-header p.microcopy { font-size: 0.85rem; color: #909090; margin-top: 0.75rem; }
 
         .dl-slot { display: inline-flex; align-items: center; min-height: 3.1rem; }
+
+        /* Small "i" tip to the right of the second download button (How it works). It is absolutely positioned,
+           so it never pushes the button off centre. Desktop only (built by the script below). */
+        .dl-slot.has-tip { position: relative; }
+        .dl-tip {
+            position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 0.5rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 18px; height: 18px; border-radius: 50%;
+            background-color: rgba(255,255,255,0.12); color: #b0b0b0;
+            font-size: 0.7rem; font-style: italic; font-family: Georgia, serif; cursor: pointer;
+        }
+        .dl-tip:hover, .dl-tip:focus { background-color: rgba(255,255,255,0.22); color: #ffffff; }
+        .dl-tip .tip-bubble {
+            display: none; position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+            width: 230px; background-color: #2a2a2a; border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px; padding: 0.65rem 0.8rem; font-size: 0.78rem; font-style: normal;
+            font-family: Helvetica, 'Segoe UI', Arial, sans-serif; color: #c8c8c8; line-height: 1.45;
+            text-align: left; box-shadow: 0 8px 20px rgba(0,0,0,0.4); z-index: 50;
+        }
+        .dl-tip:hover .tip-bubble, .dl-tip:focus .tip-bubble { display: block; }
 
         .mobile-dl-note {
             color: #b0b0b0; font-size: 0.82rem; margin-top: 0.4rem; opacity: 0; max-height: 0;
@@ -1114,11 +1134,10 @@
     <div class="hero-wrap">
         <div class="page-header">
             <h1>Playlist to MP3 Converter</h1>
-            <p>Make MP3s is a playlist converter and downloader for Windows and Mac.<br>Turn whole Spotify, Apple Music, YouTube and YouTube Music playlists into MP3 files for any device.</p>
+            <p>Turn whole Spotify, Apple Music, YouTube and YouTube Music playlists into MP3 files for any device.<br>Make MP3s is a playlist converter and downloader for Windows and Mac.</p>
             <div class="cta-row">
                 <span class="dl-slot" id="hero-dl-btn"></span>
             </div>
-            <p class="microcopy">Windows 10+ and Mac M1+ (Apple Silicon). Currently in Beta.</p>
 
             <!-- Shown on phones only (see CSS). Lets mobile visitors send the page to their computer. -->
             <div class="phone-note">
@@ -1510,6 +1529,14 @@
             else if (os === 'linux') { el.style.cursor = 'default'; el.innerHTML = '<i class="fab fa-linux"></i> Linux version coming soon'; }
             else { el.href = '/downloads'; el.innerHTML = text; }
             wrap.appendChild(el);
+            if (id === 'why-dl-btn' && isDesktop) {
+                const tip = document.createElement('span');
+                tip.className = 'dl-tip';
+                tip.tabIndex = 0;
+                tip.innerHTML = 'i<span class="tip-bubble">Windows 10+ and Mac M1+ (Apple Silicon). Currently in Beta.</span>';
+                wrap.classList.add('has-tip');
+                wrap.appendChild(tip);
+            }
             slot.replaceWith(wrap);
             if (os === 'mobile') {
                 const note = document.createElement('div');
