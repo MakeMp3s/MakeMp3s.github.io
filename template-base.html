@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================================
+         MAKE MP3s BASE TEMPLATE (header + footer + background only)
+         Dec 2026
+
+         What is in here: the header (nav, mobile menu, account icon and
+         dropdown, sign-in window), the footer, and the background.
+         Everything between the header and footer is blank: put the page
+         inside <main>. Page styles go in the "PAGE STYLES" spot below.
+
+         BACKGROUND
+         - images/boombox.jpg is the default (used by the home page and
+           most newer pages). images/paper-bg.jpg is the older paper
+           background and should not be used on new pages.
+         - Fade-in: <body class="bg-fade"> fades the photo in. Plain
+           <body> turns it off. Nothing else needs deleting.
+         ============================================================ -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H11K90Y0CD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H11K90Y0CD');
+    </script>
+
+    <title>[Page title] | Make MP3s</title>
+    <meta name="description" content="[About 150 to 160 characters.]">
+    <link rel="canonical" href="https://makemp3s.com/[page-name]">
+    <!-- noindex pages only: <meta name="robots" content="noindex"> -->
+    <link rel="icon" href="/favicon.ico">
+    <!-- Starts the background download early. Remove if the page does not use the boombox. -->
+    <link rel="preload" as="image" href="images/boombox.jpg">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: 'Helvetica Neue Bold';
+            src: url('fonts/HelveticaNeue Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ── Background ─────────────────────────────────────────── */
+        body {
+            font-family: Helvetica, 'Segoe UI', Arial, sans-serif;
+            background-color: #1a1a1a;
+            background-image: url('images/boombox.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* The page content sits in <main> and pushes the footer to the bottom */
+        main { flex: 1; }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Helvetica Neue Bold', Helvetica, 'Segoe UI', Arial, sans-serif;
+        }
+
+        strong, b {
+            font-family: 'Helvetica Neue Bold', Helvetica, 'Segoe UI', Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        /* ── Header (navigation) ────────────────────────────────── */
+        /* Three columns: logo | links | icons. The two outer columns are equal,
+           so the links are centred on the page whatever the icons' width. */
+        nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 1rem 3rem;
+        }
+
+        .logo-link { display: flex; align-items: center; justify-self: start; }
+        .logo { width: 40px; height: 40px; }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+        .nav-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover { color: #ffffff; transform: translateY(-1px); }
+
+        .nav-icons { display: flex; gap: 1.5rem; align-items: center; justify-self: end; }
+
+        .nav-icons a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-icons a:hover { color: #ffffff; transform: translateY(-2px); }
+
+        /* Mobile menu button (hidden on desktop). Three bars turn into an X when open. */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 8px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            border-radius: 2px;
+            background-color: #b0b0b0;
+            transition: transform 0.3s ease, opacity 0.2s ease, background-color 0.3s ease;
+        }
+
+        .hamburger:hover span { background-color: #ffffff; }
+
+        /* Open state (bar centres are 7px apart: 2px bar + 5px gap) */
+        .hamburger.open span { background-color: #ffffff; }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ── Account dropdown (see-through, same look as the site's other boxes) ── */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 42px;
+            background-color: rgba(42, 42, 42, 0.6);
+            width: 280px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);   /* remove this line for a flat look */
+            border: 1px solid #444;
+            border-radius: 14px;
+            z-index: 1000;
+            overflow: hidden;
+            padding: 0.5rem;
+        }
+
+        .dropdown-menu.show { display: block; }
+
+        .dropdown-header {
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .dropdown-plan {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #808080;
+            margin-bottom: 0.25rem;
+        }
+
+        .dropdown-email {
+            font-size: 0.9rem;
+            color: #ffffff;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dropdown-sub { font-size: 0.78rem; margin-top: 0.2rem; }
+
+        .dropdown-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            height: 44px;
+            border-radius: 25px;
+            font-size: 0.88rem !important;
+            font-weight: bold;
+            font-family: Helvetica, 'Segoe UI', Arial, sans-serif !important;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            margin-bottom: 0.4rem;
+            text-align: center;
+            box-sizing: border-box;
+            -webkit-appearance: none;
+            appearance: none;
+            line-height: 1;
+        }
+
+        .dropdown-btn:last-child { margin-bottom: 0; }
+
+        .dropdown-btn-gold { background-color: #D4AF37; color: #1a1a1a !important; }
+        .dropdown-btn-gold:hover { background-color: #F4D03F; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(212,175,55,0.35); }
+
+        .dropdown-btn-grey { background-color: #b0b0b0; color: #1a1a1a !important; }
+        .dropdown-btn-grey:hover { background-color: #c8c8c8; transform: translateY(-1px); }
+
+        /* ── Sign-in window ─────────────────────────────────────── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-box {
+            background-color: rgba(42, 42, 42, 0.6);   /* see-through, same as the site's other boxes */
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid #444;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            color: #b0b0b0;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .google-btn {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .google-btn:hover { transform: translateY(-2px); background-color: #f0f0f0; }
+
+        .modal-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1rem 0;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        .modal-divider::before, .modal-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #3a3a3a;
+        }
+
+        .modal-toggle {
+            background: none;
+            border: none;
+            color: #808080;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-family: Helvetica, 'Segoe UI', Arial, sans-serif;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s;
+            padding: 0;
+            width: 100%;
+        }
+
+        .modal-toggle:hover { color: #cccccc; }
+
+        .modal-email-form { display: none; margin-top: 0.75rem; text-align: left; }
+        .modal-email-form.visible { display: block; }
+
+        .modal-form-group { margin-bottom: 0.75rem; }
+
+        .modal-form-group label {
+            display: block;
+            font-size: 0.78rem;
+            color: #a0a0a0;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-form-group input {
+            width: 100%;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #ffffff;
+            font-size: 0.93rem;
+            font-family: Helvetica, 'Segoe UI', Arial, sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .modal-form-group input:focus { border-color: #007AFF; }
+        .modal-form-group input::placeholder { color: #555; }
+
+        .modal-email-btn {
+            background-color: #007AFF;
+            color: #ffffff;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 25px;
+            font-size: 0.93rem;
+            cursor: pointer;
+            width: 100%;
+            font-family: Helvetica, 'Segoe UI', Arial, sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 0.25rem;
+        }
+
+        .modal-email-btn:hover { background-color: #0066dd; transform: translateY(-2px); }
+        .modal-email-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .modal-error {
+            font-size: 0.8rem;
+            color: #ff6666;
+            margin-top: 0.5rem;
+            text-align: left;
+            min-height: 1rem;
+        }
+
+        .modal-switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.75rem;
+            font-size: 0.78rem;
+            color: #606060;
+        }
+
+        .modal-switch-row button {
+            background: none;
+            border: none;
+            color: #808080;
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-family: Helvetica, 'Segoe UI', Arial, sans-serif;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            padding: 0;
+        }
+
+        .modal-switch-row button:hover { color: #cccccc; }
+
+        .modal-forgot {
+            background: none;
+            border: none;
+            color: #606060;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-family: Helvetica, 'Segoe UI', Arial, sans-serif;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            padding: 0;
+            display: block;
+            text-align: right;
+            margin-top: -0.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-forgot:hover { color: #b0b0b0; }
+
+        /* ── Footer ─────────────────────────────────────────────── */
+        footer { background-color: transparent; padding: 1rem 3rem; }
+
+        .footer-bottom {
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #808080;
+            font-size: 0.9rem;
+        }
+
+        .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+        .footer-links a { color: #808080; text-decoration: none; }
+        .footer-links a:hover { color: #ffffff; }
+
+        /* ── Background fade-in (switch: <body class="bg-fade"> on, <body> off) ── */
+        #bg-load-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            z-index: -1;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+        body.bg-fade #bg-load-overlay { display: block; }
+        #bg-load-overlay.hidden { opacity: 0; }
+
+        /* Keyboard focus */
+        a:focus-visible, button:focus-visible { outline: 2px solid #6db3ff; outline-offset: 2px; }
+
+        /* ── PAGE STYLES ─────────────────────────────────────────
+           Put styles for the page content here, above the phone block. */
+
+        /* ── Phones (keep this block LAST so it wins) ───────────── */
+        @media (max-width: 768px) {
+            /* Header row: logo | menu button | (space) | account, Instagram, YouTube */
+            nav {
+                display: flex;
+                justify-content: flex-start;
+                padding: 1rem;
+                position: relative;
+            }
+
+            .nav-icons { gap: 1rem; margin-left: auto; }
+
+            .hamburger { display: flex; margin: 0 0 0 6px; }
+
+            /* Menu panel: appears and disappears instantly (no slide or fade).
+               Frosted glass: 75% dark with a blur of the photo behind it. */
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                padding: 0.4rem 1.25rem 1rem;
+                background-color: rgba(26, 26, 26, 0.75);
+                -webkit-backdrop-filter: blur(14px);
+                backdrop-filter: blur(14px);
+                z-index: 1000;
+            }
+
+            .nav-links.active { display: flex; }
+
+            .nav-links a {
+                display: block;
+                padding: 0.8rem 0;
+                font-family: 'Helvetica Neue Bold', Helvetica, 'Segoe UI', Arial, sans-serif;
+                font-size: 1.3rem;
+                font-weight: bold;
+                color: #ececec;
+                text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+            }
+
+            /* Footer: copyright on top, links centred below (same as the home page) */
+            .footer-bottom { flex-direction: column; gap: 1rem; }
+            .footer-links { gap: 0.75rem 1rem; justify-content: center; }
+
+            /* Fixed background on phones (iOS Safari workaround; --vh is set by a script below) */
+            body { background-image: none; background-attachment: scroll; }
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100dvh;
+                height: calc(var(--vh, 1vh) * 100);
+                background-image: url('images/boombox.jpg');
+                background-size: cover;
+                background-position: center;
+                z-index: -1;
+                transition: height 0.3s ease;
+            }
+        }
+
+        /* Narrow tablets: tighter link spacing so the centred links never touch the icons */
+        @media (min-width: 769px) and (max-width: 900px) {
+            .nav-links { gap: 1.25rem; }
+            nav { padding: 1rem 1.5rem; }
+        }
+
+        /* People who turned off motion in their device settings */
+        @media (prefers-reduced-motion: reduce) {
+            .hamburger span { transition: none; }
+        }
+    </style>
+</head>
+<body class="bg-fade">
+    <div id="bg-load-overlay"></div>
+
+    <!-- Header -->
+    <nav>
+        <a href="/" class="logo-link" aria-label="Make MP3s home"><img src="images/logo.png" alt="Make MP3s home" class="logo" width="40" height="40"></a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/downloads">Downloads</a></li>
+            <li><a href="/donate">Donate</a></li>
+            <li><a href="/feedback">Feedback &amp; Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="account-container" style="position: relative; display: inline-block;">
+                <a href="javascript:void(0)" onclick="toggleDropdown()" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <div id="user-dropdown" class="dropdown-menu"></div>
+            </div>
+            <a href="https://www.instagram.com/makemp3s/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@MakeMP3s" aria-label="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         PAGE CONTENT (blank). Everything for the page goes inside <main>.
+         ============================================================ -->
+    <main>
+
+    </main>
+
+    <!-- Modal -->
+
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+            <h2 style="color:#fff; margin-bottom:0.4rem;" id="modal-title">Welcome Back</h2>
+            <p style="color:#b0b0b0; margin-bottom:1.5rem; font-size:0.9rem;" id="modal-subtitle">Sign in to access your Make MP3s account.</p>
+
+            <button onclick="handleGoogleLogin()" class="google-btn" id="modal-google-btn">
+                <i class="fab fa-google"></i> Continue with Google
+            </button>
+
+            <div class="modal-divider" id="modal-divider">or</div>
+
+            <button class="modal-toggle" id="modal-toggle" onclick="toggleEmailForm()">
+                Sign in with email & password
+            </button>
+
+            <!-- Email/password form -->
+            <div class="modal-email-form" id="modal-email-form">
+                <div class="modal-form-group">
+                    <label for="modal-email">Email</label>
+                    <input type="email" id="modal-email" placeholder="your@email.com" autocomplete="email">
+                </div>
+                <div class="modal-form-group">
+                    <label for="modal-password">Password</label>
+                    <input type="password" id="modal-password" placeholder="Password" autocomplete="current-password">
+                </div>
+                <button class="modal-forgot" id="modal-forgot" onclick="handleModalForgotPassword()">Forgot password?</button>
+                <div class="modal-form-group" id="modal-confirm-group" style="display:none;">
+                    <label for="modal-confirm">Confirm Password</label>
+                    <input type="password" id="modal-confirm" placeholder="Confirm password" autocomplete="new-password">
+                </div>
+                <div class="modal-error" id="modal-error"></div>
+                <button class="modal-email-btn" id="modal-email-btn" onclick="handleEmailAuth()">Sign In</button>
+                <div class="modal-switch-row">
+                    <span id="modal-switch-text">Don't have an account?</span>
+                    <button onclick="toggleAuthMode()">Create one</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>© <span id="footer-year">2026</span> Make MP3s | <a href="https://makemp3s.com/legal" style="color:#808080; text-decoration:none;">Terms and Policies</a></p>
+            <div class="footer-links">
+                <a href="/playlist-to-mp3">Playlist to MP3</a>
+                <a href="/faq">FAQ</a>
+                <a href="https://makemp3s.com/ourstory" style="font-weight:bold;">Our Story</a>
+            </div>
+        </div>
+    </footer>
+    <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged,
+        signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail }
+        from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc }
+        from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAi9fITJ_WhYup1P7CBG_HTxG2BMwJxX8U",
+        authDomain: "make-mp3s.firebaseapp.com",
+        projectId: "make-mp3s",
+        storageBucket: "make-mp3s.firebasestorage.app",
+        messagingSenderId: "530983812032",
+        appId: "1:530983812032:web:1d059a67673771929b2625",
+        measurementId: "G-H11K90Y0CD"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    const dropdown = document.getElementById("user-dropdown");
+    const authModal = document.getElementById("auth-modal");
+
+    // ── Auth state ────────────────────────────────────────────────────────────
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            // Profile is keyed by uid. Create it on first login.
+            const userRef = doc(db, "users", user.uid);
+            let userData = { subscription: 'free' };
+            try {
+                const userSnap = await getDoc(userRef);
+                if (userSnap.exists()) {
+                    userData = userSnap.data();
+                } else {
+                    const newProfile = {
+                        email: user.email,
+                        subscription: "free",
+                        createdAt: new Date()
+                    };
+                    await setDoc(userRef, newProfile);
+                    userData = newProfile;
+                }
+            } catch (err) {
+                console.error("Firestore profile error:", err);
+                // Non-fatal: fall back to free tier display
+            }
+            const subscription = userData.subscription || 'free';
+            const subscriptionType = userData.subscriptionType || null;
+
+            let planLabel = 'Free';
+            let planColor = '#ffffff';
+            if (subscription === 'premium' && subscriptionType === 'lifetime') {
+                planLabel = 'Lifetime';
+                planColor = '#D4AF37';
+            } else if (subscription === 'premium' && subscriptionType === 'monthly') {
+                planLabel = 'Monthly';
+                planColor = '#D4AF37';
+            }
+
+            dropdown.innerHTML = `
+                <div class="dropdown-header">
+                    <div class="dropdown-plan">Account</div>
+                    <div class="dropdown-email">${user.email}</div>
+                    <div class="dropdown-sub">
+                        Plan: <span style="color:${planColor}; font-weight:bold;">${planLabel}</span>
+                    </div>
+                </div>
+                <div style="padding: 0.4rem 0.5rem 0.5rem;">
+                    <a href="/account-settings" class="dropdown-btn dropdown-btn-gold">
+                        <i class="fas fa-user-cog"></i> Account Settings
+                    </a>
+                    <button onclick="handleLogout()" class="dropdown-btn dropdown-btn-grey">
+                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                    </button>
+                </div>
+            `;
+        } else {
+            dropdown.innerHTML = "";
+            dropdown.classList.remove("show");
+        }
+    });
+
+    // ── Auth actions ──────────────────────────────────────────────────────────
+    window.handleGoogleLogin = async () => {
+        try {
+            await signInWithPopup(auth, provider);
+            window.closeAuthModal();
+        } catch (error) {
+            console.error("Google login error:", error);
+            alert("Login failed. Please try again.");
+        }
+    };
+
+    window.handleLogout = async () => {
+        await signOut(auth);
+        window.location.reload();
+    };
+
+    window.toggleDropdown = () => {
+        if (auth.currentUser || dropdown.innerHTML.trim() !== "") {
+            dropdown.classList.toggle("show");
+        } else {
+            dropdown.classList.remove("show");
+            window.openAuthModal();
+        }
+    };
+
+    window.openAuthModal = () => {
+        authModal.style.display = "flex";
+        dropdown.classList.remove("show");
+        resetEmailForm();
+    };
+
+    window.closeAuthModal = () => { authModal.style.display = "none"; };
+
+    window.onclick = (event) => {
+        if (!event.target.closest('.account-container') && !event.target.closest('#auth-modal')) {
+            dropdown.classList.remove('show');
+        }
+        if (event.target === authModal) window.closeAuthModal();
+    };
+
+    // ── Email/password auth ───────────────────────────────────────────────────
+    let emailFormVisible = false;
+    let isSignUpMode = false;
+
+    window.toggleEmailForm = () => {
+        emailFormVisible = !emailFormVisible;
+        const form      = document.getElementById('modal-email-form');
+        const toggle    = document.getElementById('modal-toggle');
+        const googleBtn = document.getElementById('modal-google-btn');
+        const divider   = document.getElementById('modal-divider');
+        form.classList.toggle('visible', emailFormVisible);
+        toggle.textContent = emailFormVisible ? '← Back to Google sign in' : 'Sign in with email & password';
+        googleBtn.style.display = emailFormVisible ? 'none' : 'flex';
+        divider.style.display   = emailFormVisible ? 'none' : 'flex';
+        if (emailFormVisible) document.getElementById('modal-email').focus();
+    };
+
+    window.toggleAuthMode = () => {
+        isSignUpMode = !isSignUpMode;
+        document.getElementById('modal-error').textContent = '';
+        document.getElementById('modal-confirm').value = '';
+        const confirmGroup = document.getElementById('modal-confirm-group');
+        const forgot       = document.getElementById('modal-forgot');
+        const btn          = document.getElementById('modal-email-btn');
+        const switchText   = document.getElementById('modal-switch-text');
+        const switchBtn    = document.querySelector('.modal-switch-row button');
+        const title        = document.getElementById('modal-title');
+        const subtitle     = document.getElementById('modal-subtitle');
+        if (isSignUpMode) {
+            confirmGroup.style.display = 'block';
+            forgot.style.display = 'none';
+            btn.textContent = 'Create Account';
+            switchText.textContent = 'Already have an account?';
+            switchBtn.textContent = 'Sign in';
+            title.textContent = 'Create Account';
+            subtitle.textContent = 'Join Make MP3s today.';
+            document.getElementById('modal-password').setAttribute('autocomplete', 'new-password');
+        } else {
+            confirmGroup.style.display = 'none';
+            forgot.style.display = 'block';
+            btn.textContent = 'Sign In';
+            switchText.textContent = "Don't have an account?";
+            switchBtn.textContent = 'Create one';
+            title.textContent = 'Welcome Back';
+            subtitle.textContent = 'Sign in to access your Make MP3s account.';
+            document.getElementById('modal-password').setAttribute('autocomplete', 'current-password');
+        }
+    };
+
+    function resetEmailForm() {
+        emailFormVisible = false;
+        isSignUpMode = false;
+        document.getElementById('modal-email-form').classList.remove('visible');
+        document.getElementById('modal-toggle').textContent = 'Sign in with email & password';
+        document.getElementById('modal-google-btn').style.display = 'flex';
+        document.getElementById('modal-divider').style.display = 'flex';
+        document.getElementById('modal-error').textContent = '';
+        document.getElementById('modal-email').value = '';
+        document.getElementById('modal-password').value = '';
+        document.getElementById('modal-confirm').value = '';
+        document.getElementById('modal-confirm-group').style.display = 'none';
+        document.getElementById('modal-forgot').style.display = 'block';
+        document.getElementById('modal-email-btn').textContent = 'Sign In';
+        document.getElementById('modal-switch-text').textContent = "Don't have an account?";
+        document.querySelector('.modal-switch-row button').textContent = 'Create one';
+        document.getElementById('modal-title').textContent = 'Welcome Back';
+        document.getElementById('modal-subtitle').textContent = 'Sign in to access your Make MP3s account.';
+    }
+
+    function friendlyError(code) {
+        return ({
+            'auth/user-not-found'       : 'No account found with that email.',
+            'auth/wrong-password'       : 'Incorrect password. Please try again.',
+            'auth/invalid-credential'   : 'Incorrect email or password.',
+            'auth/invalid-email'        : 'Please enter a valid email address.',
+            'auth/too-many-requests'    : 'Too many attempts. Please wait and try again.',
+            'auth/email-already-in-use' : 'An account with this email already exists.',
+            'auth/weak-password'        : 'Password must be at least 6 characters.',
+        })[code] || 'Something went wrong. Please try again.';
+    }
+
+    window.handleEmailAuth = async () => {
+        const email    = document.getElementById('modal-email').value.trim();
+        const password = document.getElementById('modal-password').value;
+        const confirm  = document.getElementById('modal-confirm').value;
+        const errorEl  = document.getElementById('modal-error');
+        const btn      = document.getElementById('modal-email-btn');
+        errorEl.textContent = '';
+        if (!email || !password) { errorEl.textContent = 'Please enter your email and password.'; return; }
+        if (isSignUpMode) {
+            if (!confirm) { errorEl.textContent = 'Please confirm your password.'; return; }
+            if (password !== confirm) { errorEl.textContent = 'Passwords do not match.'; return; }
+            if (password.length < 6) { errorEl.textContent = 'Password must be at least 6 characters.'; return; }
+        }
+        btn.disabled = true;
+        btn.textContent = isSignUpMode ? 'Creating account...' : 'Signing in...';
+        try {
+            if (isSignUpMode) {
+                await createUserWithEmailAndPassword(auth, email, password);
+            } else {
+                await signInWithEmailAndPassword(auth, email, password);
+            }
+            window.closeAuthModal();
+        } catch (error) {
+            errorEl.textContent = friendlyError(error.code);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = isSignUpMode ? 'Create Account' : 'Sign In';
+        }
+    };
+
+    window.handleModalForgotPassword = async () => {
+        const email   = document.getElementById('modal-email').value.trim();
+        const errorEl = document.getElementById('modal-error');
+        if (!email) {
+            errorEl.style.color = '#ff6666';
+            errorEl.textContent = 'Enter your email above first, then click Forgot password.';
+            document.getElementById('modal-email').focus();
+            return;
+        }
+        try {
+            await sendPasswordResetEmail(auth, email);
+            errorEl.style.color = '#4CAF50';
+            errorEl.textContent = `Reset email sent to ${email}. Check your inbox.`;
+        } catch (error) {
+            errorEl.style.color = '#ff6666';
+            errorEl.textContent = friendlyError(error.code);
+        }
+    };
+
+</script>
+
+    <script>
+        // Mobile menu: open and close (instant), three bars turn into an X.
+        // Tapping outside, tapping a link, or pressing Escape closes it.
+        // Going back to a wide screen resets it.
+        (function() {
+            const btn = document.getElementById('hamburger');
+            const menu = document.getElementById('nav-links');
+            if (!btn || !menu) return;
+
+            function setOpen(open) {
+                menu.classList.toggle('active', open);
+                btn.classList.toggle('open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                setOpen(!menu.classList.contains('active'));
+            });
+            menu.addEventListener('click', function(e) {
+                if (e.target.closest('a')) setOpen(false);
+            });
+            document.addEventListener('click', function(e) {
+                if (!menu.classList.contains('active')) return;
+                if (e.target.closest('#nav-links') || e.target.closest('#hamburger')) return;
+                setOpen(false);
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') setOpen(false);
+            });
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) setOpen(false);
+            });
+        })();
+    </script>
+
+    <script>
+        // Phones: keep the fixed background the right size (Instagram and other in-app browsers).
+        function setViewportHeight() {
+            const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight) * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        setViewportHeight();
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', setViewportHeight);
+        } else {
+            window.addEventListener('resize', setViewportHeight);
+        }
+    </script>
+
+    <script>
+        // Background fade-in. Only runs when <body class="bg-fade">.
+        // A dark cover (#bg-load-overlay) sits behind all text and buttons and lifts once the
+        // image is loaded and decoded. A safety timer lifts it if the image never loads.
+        (function() {
+            const overlay = document.getElementById('bg-load-overlay');
+            if (!overlay || !document.body.classList.contains('bg-fade')) return;
+
+            let revealed = false;
+            function revealPage() {
+                if (revealed) return;
+                revealed = true;
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    overlay.classList.add('hidden');
+                    setTimeout(() => overlay.remove(), 700);
+                }));
+            }
+
+            const img = new Image();
+            img.onload = function() {
+                if (img.decode) { img.decode().then(revealPage, revealPage); }
+                else { revealPage(); }
+            };
+            img.onerror = revealPage;
+            img.src = 'images/boombox.jpg';
+
+            setTimeout(revealPage, 3000);
+        })();
+    </script>
+    <noscript><style>body.bg-fade #bg-load-overlay { display: none !important; }</style></noscript>
+</body>
+</html>
