@@ -636,9 +636,10 @@
             margin-top: 0.75rem;
         }
 
-        /* Hero note text sizes: first line as big as the "Own your music again" line, second line a step smaller */
-        .mobile-dl-note.sticky { font-size: 1.1rem; }
-        .mobile-dl-note.sticky .mobile-dl-subnote { font-size: 0.85rem; }
+        /* Hero note: first line white and as big as the "Own your music again" line, second line a step smaller
+           and the same grey as that tagline */
+        .mobile-dl-note.sticky { font-size: clamp(0.9rem, calc((100vw - 48px) / 18.5), 1.1rem); color: #ffffff; }   /* shrinks a little on very narrow phones so the line never wraps */
+        .mobile-dl-note.sticky .mobile-dl-subnote { font-size: 0.85rem; color: #b0b0b0; }
 
         .button-group {
             display: flex;
@@ -1319,7 +1320,7 @@
             const note = document.createElement('div');
             note.className = 'mobile-dl-note' + (noteStays ? ' sticky' : '');
             note.innerHTML = noteStays
-                ? 'Available on Windows and Mac<br><span class="mobile-dl-subnote">Open makemp3s.com on your computer</span>'
+                ? 'Open makemp3s.com on your computer<br><span class="mobile-dl-subnote">Available on Windows and Mac</span>'
                 : 'Available on Mac and Windows<br><span class="mobile-dl-subnote">Go to makemp3s.com on your computer</span>';
             wrapper.insertAdjacentElement('afterend', note);
         }
