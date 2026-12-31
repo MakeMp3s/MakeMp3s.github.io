@@ -626,9 +626,9 @@
             max-height: 3.2rem;
         }
 
-        /* Hero note on phones: shown from the start and never fades away */
-        .mobile-dl-note.persistent {
-            opacity: 1;
+        /* Hero note on phones: its space is reserved from the start (so nothing jumps), the text
+           appears when the button is tapped, and then it stays. */
+        .mobile-dl-note.sticky {
             max-height: none;
             margin-top: 0.75rem;
         }
@@ -893,17 +893,19 @@
                 font-size: 1.8rem;
             }
 
-            /* First screen on phones: the hero fills most of the screen and its content sits in the
-               middle (a little above true centre), so the app screenshot just peeks in below.
-               72px is the height of the header row. vh is the fallback for older phones. */
+            /* First screen on phones: the hero fills the whole screen under the header row and its
+               content sits in the middle of the screen, so the app screenshot starts below the fold.
+               72px is the height of the header row (the extra 72px of bottom padding makes the content
+               centre on the whole screen, not just the area under the header; the extra 52px on top makes up for the
+               space reserved for the note under the button). vh is the fallback. */
             .hero {
-                min-height: calc(85vh - 72px);
-                min-height: calc(85svh - 72px);
+                min-height: calc(100vh - 72px);
+                min-height: calc(100svh - 72px);
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
-                padding: 1.5rem 1.5rem 3.5rem;
+                padding: calc(1.5rem + 52px) 1.5rem calc(1.5rem + 72px);
             }
 
             .feature-section,
@@ -1243,10 +1245,12 @@
                         transport_type: 'beacon'
                     });
                 }
-                if (msg && msg.classList.contains('mobile-dl-note') && !msg.classList.contains('persistent')) {
+                if (msg && msg.classList.contains('mobile-dl-note')) {
                     msg.classList.add('visible');
-                    clearTimeout(msg._fadeTimer);
-                    msg._fadeTimer = setTimeout(() => msg.classList.remove('visible'), 5500);
+                    if (!msg.classList.contains('sticky')) {   // hero note stays; the others fade after a few seconds
+                        clearTimeout(msg._fadeTimer);
+                        msg._fadeTimer = setTimeout(() => msg.classList.remove('visible'), 5500);
+                    }
                 }
             });
         } else if (os === 'linux') {
@@ -1259,7 +1263,7 @@
         return el;
     }
 
-    function buildDownloadGroup(btnId, classes, noteAlwaysShown) {
+    function buildDownloadGroup(btnId, classes, noteStays) {
         const placeholder = document.getElementById(btnId);
         if (!placeholder) return;
         const os = getOS();
@@ -1284,8 +1288,8 @@
         // Mobile-only fade note, appended after the wrapper
         if (os === 'mobile') {
             const note = document.createElement('div');
-            note.className = 'mobile-dl-note' + (noteAlwaysShown ? ' persistent' : '');
-            note.innerHTML = noteAlwaysShown
+            note.className = 'mobile-dl-note' + (noteStays ? ' sticky' : '');
+            note.innerHTML = noteStays
                 ? 'Available on Windows and Mac<br><span class="mobile-dl-subnote">Open makemp3s.com on your computer</span>'
                 : 'Available on Mac and Windows<br><span class="mobile-dl-subnote">Go to makemp3s.com on your computer</span>';
             wrapper.insertAdjacentElement('afterend', note);
