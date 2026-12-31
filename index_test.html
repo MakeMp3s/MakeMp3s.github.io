@@ -496,8 +496,6 @@
             margin-bottom: 1.5rem;
         }
 
-        /* Two wordings in the same heading: long on desktop and tablets, short on phones */
-        .hero .h-short { display: none; }
 
         /* Buttons */
         .btn {
@@ -893,16 +891,8 @@
             
 
             .hero h1 {
-                font-size: clamp(1.2rem, 7vw, 2.6rem);
-                white-space: nowrap;
-                letter-spacing: -0.5px;
+                font-size: 1.8rem;
             }
-
-            .hero .h-long { display: none; }
-            .hero .h-short { display: inline; }
-            .hero h1 { margin-bottom: 0.35rem; }
-            .hero p { margin-bottom: 1rem; }
-            .hero-tagline { display: block; font-size: 1.1rem; }
 
             /* The first block below the hero (screenshot + text) is placed 200px closer to the hero.
                A script starts it 200px lower and lets it rise by that extra amount while you scroll
@@ -1191,8 +1181,8 @@
     <!-- Hero Section -->
     <div class="content-wrapper">
     <section class="hero">
-        <h1><span class="h-long">A Better Way to Convert Music Playlists to MP3s</span><span class="h-short">From Playlists to MP3s</span></h1>
-        <p><span class="h-long">Designed for artists, music collectors, and DJs who need clean, consistent MP3s.</span><span class="h-short"><span class="hero-tagline">Own your music again</span></span></p>
+        <h1>A Better Way to Convert Music Playlists to MP3s</h1>
+        <p>Designed for artists, music collectors, and DJs who need clean, consistent MP3s.</p>
         <span id="hero-dl-btn"></span>
     </section>
 
