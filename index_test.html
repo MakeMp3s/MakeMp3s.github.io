@@ -496,6 +496,9 @@
             margin-bottom: 1.5rem;
         }
 
+        /* Two wordings in the same heading: long on desktop and tablets, short on phones */
+        .hero .h-short { display: none; }
+
         /* Buttons */
         .btn {
             display: inline-block;
@@ -890,8 +893,15 @@
             
 
             .hero h1 {
-                font-size: 1.8rem;
+                font-size: clamp(1.2rem, 7vw, 2.6rem);
+                white-space: nowrap;
+                letter-spacing: -0.5px;
             }
+
+            .hero .h-long { display: none; }
+            .hero .h-short { display: inline; }
+            .hero-tagline { display: block; font-size: 1.1rem; }
+            .hero-desc { display: block; margin-top: 0.4rem; font-size: 0.85rem; color: #909090; line-height: 1.5; }
 
             /* First screen on phones: the hero fills the whole screen under the header row and its
                content sits in the middle of the screen, so the app screenshot starts below the fold.
@@ -1166,8 +1176,8 @@
     <!-- Hero Section -->
     <div class="content-wrapper">
     <section class="hero">
-        <h1>A Better Way to Convert Music Playlists to MP3s</h1>
-        <p>Designed for artists, music collectors, and DJs who need clean, consistent MP3s.</p>
+        <h1><span class="h-long">A Better Way to Convert Music Playlists to MP3s</span><span class="h-short">From Playlists to MP3s</span></h1>
+        <p><span class="h-long">Designed for artists, music collectors, and DJs who need clean, consistent MP3s.</span><span class="h-short"><span class="hero-tagline">Own your music again</span><span class="hero-desc">A playlist converter and downloader for Windows and Mac.</span></span></p>
         <span id="hero-dl-btn"></span>
     </section>
 
@@ -1298,6 +1308,47 @@
 
     // Render smart download buttons
     buildDownloadGroup('hero-dl-btn', 'btn', true);
+
+    // Phones: once someone has scrolled down a little from the first screen, glide the rest of the
+    // page up smoothly. It waits for a deliberate scroll (about 16% of the screen height), only runs
+    // downwards, never fights a finger on the screen, and is skipped for people who prefer less motion.
+    (function () {
+        const hero = document.querySelector('.hero');
+        if (!hero || !window.matchMedia) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const phone = window.matchMedia('(max-width: 768px)');
+        let lastY = window.scrollY, gliding = false, timer = null, ticking = false;
+
+        function target() { return Math.round(hero.getBoundingClientRect().bottom + window.scrollY); }
+
+        function check() {
+            ticking = false;
+            const y = window.scrollY;
+            const down = y > lastY;
+            lastY = y;
+            if (reduce || !phone.matches || gliding || !down) return;
+            const end = target();
+            const trigger = Math.max(100, window.innerHeight * 0.16);
+            if (y >= trigger && y < end - 40) {
+                gliding = true;
+                window.scrollTo({ top: end, behavior: 'smooth' });
+                clearTimeout(timer);
+                timer = setTimeout(function () { gliding = false; lastY = window.scrollY; }, 1000);
+            }
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(check); }
+        }, { passive: true });
+
+        // If a finger touches the screen during the glide, stop it so the page never fights the user
+        window.addEventListener('touchstart', function () {
+            if (gliding) {
+                window.scrollTo({ top: window.scrollY, behavior: 'auto' });
+                gliding = false; clearTimeout(timer); lastY = window.scrollY;
+            }
+        }, { passive: true });
+    })();
     buildDownloadGroup('feature-dl-btn', 'btn');
     </script>
 
