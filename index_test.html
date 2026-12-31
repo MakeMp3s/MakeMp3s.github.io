@@ -904,11 +904,11 @@
             .hero p { margin-bottom: 1rem; }
             .hero-tagline { display: block; font-size: 1.1rem; }
 
-            /* The first block below the hero (screenshot + text) is placed 100px closer to the hero.
-               A script starts it 100px lower and lets it rise by that extra amount while you scroll
+            /* The first block below the hero (screenshot + text) is placed 200px closer to the hero.
+               A script starts it 200px lower and lets it rise by that extra amount while you scroll
                the first screen, so it catches up with the hero and then scrolls normally. */
             .hero + .feature-section {
-                --rise: 100px;
+                --rise: 200px;
                 margin-top: calc(3rem - var(--rise));
                 will-change: transform;
             }
