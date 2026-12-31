@@ -636,10 +636,6 @@
             margin-top: 0.75rem;
         }
 
-        /* Hero note text sizes: first line as big as the "Own your music again" line, second line a step smaller */
-        .mobile-dl-note.sticky { font-size: 1.1rem; }
-        .mobile-dl-note.sticky .mobile-dl-subnote { font-size: 0.85rem; }
-
         .button-group {
             display: flex;
             gap: 1rem;
@@ -920,7 +916,7 @@
             /* First screen on phones: the hero fills the whole screen under the header row and its
                content sits in the middle of the screen, so the app screenshot starts below the fold.
                72px is the height of the header row (the extra 72px of bottom padding makes the content
-               centre on the whole screen, not just the area under the header; the extra 64px on top makes up for the
+               centre on the whole screen, not just the area under the header; the extra 52px on top makes up for the
                space reserved for the note under the button). vh is the fallback. */
             .hero {
                 min-height: calc(100vh - 72px);
@@ -929,7 +925,7 @@
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
-                padding: calc(1.5rem + 64px) 1.5rem calc(1.5rem + 72px);
+                padding: calc(1.5rem + 52px) 1.5rem calc(1.5rem + 72px);
             }
 
             .feature-section,
